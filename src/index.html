@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-{{hash}}'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXGameTwins · 跨平台游戏库查重助手</title>
+<link rel="icon" href="data:image/svg+xml,{{favicon}}">
+<style>{{style}}</style>
+</head>
+<body>
+<a href="#results" class="skip">跳到查重结果</a>
+<header class="mast">
+  <div class="wrap flex">
+    <div class="brand">{{icon}}<strong>LXGameTwins</strong></div>
+    <span class="secure" data-icon="shield">离线运行</span>
+    <button id="switch" class="bare" hidden>查看演示</button>
+    <button class="bare" id="help" data-icon="help">使用帮助</button>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请用启用 JavaScript 的新版浏览器打开本文件。</noscript>
+  <section class="intro">
+    <div class="flex">
+      <h1>跨平台游戏库查重</h1>
+      <span id="sample" class="badge">虚构演示</span>
+    </div>
+    <p id="hint">导入不同平台的游戏清单，逐对核对同名游戏。导入成功后自动退出演示。</p>
+    <div class="flex">
+      <button id="upload" class="primary" data-icon="upload">导入文件</button>
+      <button id="write" data-icon="paste">粘贴清单</button>
+      <span class="formats">CSV / TSV / TXT</span>
+    </div>
+    {{banner}}
+  </section>
+  <div class="workspace">
+    <aside>
+      <section class="card">
+        <div class="flex"><h2 data-icon="shelf">来源平台</h2><span class="push muted" id="total"></span></div>
+        <div id="platforms"></div>
+        <button class="bare" id="clear" data-icon="bin" hidden>清空清单</button>
+      </section>
+      <section class="card progress">
+        <h2 data-icon="meter">核对进度</h2>
+        <div class="flex meter"><strong id="percent"></strong><span class="push muted" id="done"></span></div>
+        <progress id="bar" aria-label="核对进度" value="0" max="1"></progress>
+        <div id="counts"></div>
+      </section>
+      <p class="note" data-icon="lock">只在本页处理，不修改原文件。刷新或关闭前请导出对照表。</p>
+    </aside>
+    <section class="card results" id="results" tabindex="-1">
+      <div class="flex toolbar">
+        <h2>查重结果 <span class="badge" id="pairs"></span></h2>
+        <div class="flex push">
+          <button class="bare" id="undo" data-icon="undo">撤销</button>
+          <button id="save" data-icon="save">导出对照表</button>
+        </div>
+      </div>
+      <div class="flex filters">
+        <div id="tabs" class="flex" role="group" aria-label="处理状态"></div>
+        <div class="flex push query">
+          <label class="field" data-icon="search">
+            <input id="search" type="search" autocomplete="off" aria-label="搜索名称或平台" placeholder="搜索名称或平台">
+          </label>
+          <select id="confidence" aria-label="匹配提示">
+            <option value="all">全部匹配</option><option value="same">仅同名</option><option value="low">仅低置信</option>
+          </select>
+        </div>
+      </div>
+      <div id="list"></div>
+      <div id="pages" class="flex"></div>
+    </section>
+  </div>
+</main>
+<footer class="wrap flex">LXGameTwins v{{version}}<span>仅作名称对照，无法核实购买或授权。</span></footer>
+<div role="status" id="toast" hidden></div>
+<dialog id="importer" aria-labelledby="import-heading">
+  <div class="flex dialog-head">
+    <h2 id="import-heading"></h2>
+    <button class="bare push" data-icon="x" aria-label="关闭导入" data-close></button>
+  </div>
+  <div class="dialog-body" id="import-body">
+    <div id="file-panel">
+      <input type="file" multiple accept=".csv,.tsv,.txt" id="files" hidden>
+      <button id="pick" data-icon="upload">选择文件</button>
+      <p class="muted">可多选或拖入 CSV、TSV、TXT。单份不超过 2 MiB，一次最多 20 份。</p>
+    </div>
+    <div id="paste-panel">
+      <label for="paste">游戏清单</label>
+      <textarea id="paste" rows="5" spellcheck="false" autocomplete="off" placeholder="每行一个游戏名，也可以粘贴带表头的表格。&#10;例如&#10;浮岛邮差&#10;暮色电台"></textarea>
+    </div>
+    <div id="configs"></div>
+    <p id="import-tip" class="muted"></p>
+  </div>
+  <div class="dialog-foot">
+    <div role="alert" tabindex="-1" id="error" hidden></div>
+    <div class="flex">
+      <button data-close class="push">取消</button>
+      <button class="primary" id="submit">导入并查重</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="info" aria-labelledby="info-title">
+  <div class="flex dialog-head">
+    <h2 id="info-title"></h2>
+    <button data-close data-icon="x" aria-label="关闭" class="bare push"></button>
+  </div>
+  <div class="dialog-body" id="info-body"></div>
+</dialog>
+<template id="guide">
+  <h3>1　导入两个或更多平台</h3>
+  <p>点击「导入文件」多选清单，或「粘贴清单」每行写一个游戏名。没有平台列时，每份填一个来源平台，再次导入会追加。首次打开的演示使用虚构清单，与你的清单分开。</p>
+  <p>也可直接粘贴下方示例。预览里若有表头被当作游戏，请勾选首行表头。标题内有逗号时可选「每行一个名称」，表格文件则用双引号包住该字段。</p>
+  <pre>游戏名称,平台,版本
+浮岛邮差,云杉游戏,
+浮岛邮差,暮帆馆,豪华版</pre>
+  <h3>2　看依据，逐对决定</h3>
+  <p>只比较不同平台。统一全半角、大小写和空白，保留续集编号。常见版本、分隔符等差异会提示低置信。识别出的附加内容、合集、原声和试玩与本体分开。名称相同也可能是不同游戏，请核对内容后再确认。</p>
+  <p>点击平台可看其清单。平台内同名且版本和类型相同的重复行合并计数。不同语言译名、别名或未识别的版本可能漏报。低置信标签只作提示。</p>
+  <h3>3　保存与恢复</h3>
+  <p>「撤销」可以回退核对、导入或最近一次清空。也能在已确认、已排除中恢复单对。没有候选时，请检查平台名、列选项、原始标题和筛选条件。</p>
+  <p>「导出对照表」把所有候选及状态保存为 CSV，包含原名称、平台、版本、类型和行数，与筛选无关。请到浏览器下载记录中查看，分享前检查私人信息。</p>
+  <p>页面离线运行，不连接商店，不修改文件、账号或授权。刷新和关闭会丢失本页进度，CSV 仅供查看，不能还原会话。</p>
+  <details><summary>关于 LXGameTwins v{{version}} · MIT 许可</summary><pre>{{license}}</pre></details>
+</template>
+<script>{{script}}</script>
+</body>
+</html>

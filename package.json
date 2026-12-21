@@ -1,0 +1,14 @@
+{
+  "name": "lxgametwins",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "LXGameTwins 跨平台游戏库查重助手",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "browser": "node scripts/browser.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
