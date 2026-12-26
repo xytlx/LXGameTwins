@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-DTq35eTIbEg8AfDDNHUqK5r9BPTNMUBVrIePKIdxBiA='; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-2JgwbSiE9c7N6PjeI0QTCROOKgPaoK6dn3MGE0zcpec='; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LXGameTwins · 跨平台游戏库查重助手</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%0A%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22case%22%20x2%3D%22.78%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%237368ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234331c9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2224%22%20fill%3D%22url(%23case)%22%2F%3E%0A%20%20%3Cg%20transform%3D%22rotate(-15%2036%2044)%22%3E%0A%20%20%20%20%3Crect%20x%3D%2215%22%20y%3D%2218%22%20width%3D%2244%22%20height%3D%2253%22%20rx%3D%229%22%20fill%3D%22%2394f7d9%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M26%2029h21v7H26z%22%20fill%3D%22%23218e96%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20transform%3D%22rotate(11%2056%2052)%22%3E%0A%20%20%20%20%3Crect%20x%3D%2232%22%20y%3D%2223%22%20width%3D%2248%22%20height%3D%2257%22%20rx%3D%2210%22%20fill%3D%22white%22%20stroke%3D%22%23503cdb%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M40%2040h7v-7h7v7h7v7h-7v7h-7v-7h-7z%22%20fill%3D%22%235341dc%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2260%22%20cy%3D%2267%22%20r%3D%224%22%20fill%3D%22%235341dc%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2260%22%20r%3D%224%22%20fill%3D%22%235341dc%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E">
@@ -240,9 +240,56 @@ summary { font-size:.88rem; line-height:1.6; padding:12px 0; color:var(--accent-
   .pair { grid-template-columns:minmax(0,1fr) }
   .tile { display:none }
 }
-@media(prefers-reduced-motion:reduce) { * { transition:none!important } }</style>
+@media(prefers-reduced-motion:reduce) { * { transition:none!important } }
+
+.lx-languages{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:3px;border-radius:10px;background:var(--langBg,#e9efed);border:1px solid var(--langLine,transparent)}
+.lx-languages button:is(#en,#zh){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;min-height:31px;height:auto;width:auto;cursor:pointer;line-height:1.4;font-size:13px;letter-spacing:0;font-weight:600;border-radius:7px;color:var(--langText,#34564c);background:none;border:1px solid transparent;box-shadow:none;padding:5px 11px;transition:background-color .15s}
+.lx-languages button:is(#en,#zh):hover{background:color-mix(in srgb,var(--langText,#34564c) 9%, transparent)}
+.lx-languages button:is(#en,#zh)[aria-pressed=true]{color:var(--langActive,#134535);background:var(--langSelect,white);box-shadow:0 1px 4px #122f371c,0 0 0 1px #122f3709}
+.lx-languages button:is(#en,#zh):focus-visible{outline:3px solid var(--langFocus,#357dc6);outline-offset:2px}
+@media(forced-colors:active){.lx-languages button:is(#en,#zh)[aria-pressed=true]{border-color:ButtonText;text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+:root{--ink:#23203e;--muted:#635d79;--line:#e3dfed;--accent:#6743be;--accent-dark:#46278e;--soft:#f0eafb;--wash:#f5f3fa;--langBg:#332c51;--langLine:#524971;--langText:#f1eaff;--langActive:#351577;--langFocus:#0fbd98}
+body{background:linear-gradient(180deg,#201934 0,#201934 167px,#f5f3fa 167px)}
+.mast{background:#201934;color:white;border:0}
+.mast .wrap{padding:12px 0}
+.secure{color:#b2ebdf}
+.mast .bare{color:#efebff}
+#help{border-color:#5c507c}
+.wrap{width:min(1280px,94%)}
+.intro{margin-block:5px 20px;color:#fff;background:radial-gradient(ellipse at 85% 100%,#6653bb,transparent 58%),linear-gradient(113deg,#322457,#513887 80%,#43327d);border:1px solid #a897ea51;box-shadow:0 12px 29px #1c0b4b10;padding:26px 35px;border-radius:19px}
+.intro p,.intro .formats{color:#eceaff}
+.intro p{margin:7px 0 17px}
+.intro button{color:white;border:1px solid #9281c6;background:#ffffff0a;padding:10px 18px}
+.intro #upload{color:#143b33;background:#9af2d7;border-color:#9af2d7}
+.intro #upload:hover{background:#79ddbe}
+.intro #write:hover{background:#4e3683;color:#fff}
+#sample{background:#573d87;color:#f7f2ff;border-color:#a28cd0}
+.scene{right:2.6%;width:36%}
+.workspace{grid-template-columns:265px minmax(0,1fr);gap:20px}
+.card{border-radius:15px;box-shadow:0 3px 7px #211a3f04}
+.progress{background:linear-gradient(155deg,#2c2046,#382862);color:#fff;border:0}
+.progress h2 svg,.progress #percent{color:#aaefd8}
+.progress #done,.progress #counts,.progress #counts strong{color:#eee6ff}
+.progress #bar::-webkit-progress-bar{background:#584d80}
+.progress #bar::-webkit-progress-value{background:#8cebcf}
+.progress #counts .pending{--tone:#bbaaff}
+.progress #counts .yes{--tone:#85e1c3}
+.progress #counts .no{--tone:#bcb2cb}
+#save{color:white;background:var(--accent);border-color:transparent}
+#save:hover{background:var(--accent-dark)}
+.pair{padding:17px 22px;grid-template-columns:48px 1fr minmax(122px,18%) auto}
+.pair .match small{line-height:1.4}
+.pair:hover{background:#f9f7ff}
+.origin{color:#625978}
+.origin:before{background:var(--tone)}
+input::placeholder,textarea::placeholder{color:#68627c}
+@media(max-width:1200px){.workspace{grid-template-columns:245px minmax(0,1fr)}.pair{gap:12px;padding:17px 14px}.pair .actions{flex-direction:column}.filters{row-gap:0}#tabs{gap:12px}.toolbar,.filters{padding-inline:16px}}
+@media(max-width:1030px){.pair{grid-template-columns:1fr auto;gap:9px}.pair .tile{display:none}.pair .actions{grid-row:1/3;grid-column:2}.pair .match{grid-row:2;grid-column:1}.intro h1{max-width:53%}.scene{width:33%}.intro p{max-width:62%}}
+@media(max-width:925px){.workspace{grid-template-columns:1fr}.secure{display:none}.intro h1{max-width:none}.intro .scene{display:none}.intro p{max-width:100%}aside{grid-template-columns:1fr 1fr}.note{grid-column:span 2}.pair .titles{grid-column:1;grid-row:1}}</style>
 </head>
-<body>
+<body data-workspace="LXGameTwins">
 <a href="#results" class="skip">跳到查重结果</a>
 <header class="mast">
   <div class="wrap flex">
@@ -259,13 +306,13 @@ summary { font-size:.88rem; line-height:1.6; padding:12px 0; color:var(--accent-
     <circle cx="60" cy="67" r="4" fill="#5341dc"/><circle cx="70" cy="60" r="4" fill="#5341dc"/>
   </g>
 </svg><strong>LXGameTwins</strong></div>
-    <span class="secure" data-icon="shield">离线运行</span>
+    <div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div><span class="secure" data-icon="shield">离线运行</span>
     <button id="switch" class="bare" hidden>查看演示</button>
     <button class="bare" id="help" data-icon="help">使用帮助</button>
   </div>
 </header>
 <main class="wrap">
-  <noscript>请用启用 JavaScript 的新版浏览器打开本文件。</noscript>
+  <noscript>Enable JavaScript to use this page. 请用启用 JavaScript 的新版浏览器打开本文件。</noscript>
   <section class="intro">
     <div class="flex">
       <h1>跨平台游戏库查重</h1>
@@ -366,7 +413,7 @@ summary { font-size:.88rem; line-height:1.6; padding:12px 0; color:var(--accent-
     </section>
   </div>
 </main>
-<footer class="wrap flex">LXGameTwins v0.1.0<span>仅作名称对照，无法核实购买或授权。</span></footer>
+<footer class="wrap flex">LXGameTwins v0.2.0<span>仅作名称对照，无法核实购买或授权。</span></footer>
 <div role="status" id="toast" hidden></div>
 <dialog id="importer" aria-labelledby="import-heading">
   <div class="flex dialog-head">
@@ -415,7 +462,7 @@ summary { font-size:.88rem; line-height:1.6; padding:12px 0; color:var(--accent-
   <p>「撤销」可以回退核对、导入或最近一次清空。也能在已确认、已排除中恢复单对。没有候选时，请检查平台名、列选项、原始标题和筛选条件。</p>
   <p>「导出对照表」把所有候选及状态保存为 CSV，包含原名称、平台、版本、类型和行数，与筛选无关。请到浏览器下载记录中查看，分享前检查私人信息。</p>
   <p>页面离线运行，不连接商店，不修改文件、账号或授权。刷新和关闭会丢失本页进度，CSV 仅供查看，不能还原会话。</p>
-  <details><summary>关于 LXGameTwins v0.1.0 · MIT 许可</summary><pre>MIT License
+  <details><summary>关于 LXGameTwins v0.2.0 · MIT 许可</summary><pre>MIT License
 
 Copyright (c) 2026 xytlx
 
@@ -437,7 +484,110 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
 </template>
-<script>const maxBytes = 2 * 1024 * 1024;
+<script>const lxKey='LXGameTwins.language';
+function firstLanguage() {
+  try { return localStorage.getItem(lxKey)==='zh-CN'?'zh-CN':'en' } catch { return 'en' }
+}
+function rememberLanguage(code) {
+  try { localStorage.setItem(lxKey,code) } catch { /* Storage is optional, including for local files. */ }
+}
+function updateSwitch(english) {
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.getElementById('en').setAttribute('aria-pressed',String(english));
+  document.getElementById('zh').setAttribute('aria-pressed',String(!english));
+  document.querySelector('.lx-languages').setAttribute('aria-label',english?'Language':'语言');
+}
+
+// Bind only the initial page copy. User text, imported files and generated results are never traversed.
+const lxPage={
+  "LXGameTwins · 跨平台游戏库查重助手": "LXGameTwins · Compare game libraries",
+  "跳到查重结果": "Skip to matches",
+  "离线运行": "Offline",
+  "查看演示": "Try demo",
+  "使用帮助": "Help",
+  "请用启用 JavaScript 的新版浏览器打开本文件。": "Open this file in a modern browser with JavaScript enabled.",
+  "跨平台游戏库查重": "Compare your game libraries",
+  "虚构演示": "Demo",
+  "导入不同平台的游戏清单，逐对核对同名游戏。导入成功后自动退出演示。": "Compare titles from different stores. Your first import replaces the demo.",
+  "导入文件": "Import files",
+  "粘贴清单": "Paste a list",
+  "来源平台": "Libraries",
+  "清空清单": "Clear lists",
+  "核对进度": "Review progress",
+  "只在本页处理，不修改原文件。刷新或关闭前请导出对照表。": "Your files stay unchanged. Export before closing or refreshing.",
+  "查重结果": "Matches",
+  "撤销": "Undo",
+  "导出对照表": "Export CSV",
+  "处理状态": "Review status",
+  "搜索名称或平台": "Title or store",
+  "匹配提示": "Match type",
+  "全部匹配": "All matches",
+  "仅同名": "Same title",
+  "仅低置信": "Check details",
+  "仅作名称对照，无法核实购买或授权。": "Titles are clues. They cannot prove purchases or licensing.",
+  "关闭导入": "Close import",
+  "选择文件": "Choose files",
+  "可多选或拖入 CSV、TSV、TXT。单份不超过 2 MiB，一次最多 20 份。": "Drop up to 20 CSV, TSV or TXT files here. Limit 2 MiB per file.",
+  "游戏清单": "Game list",
+  "每行一个游戏名，也可以粘贴带表头的表格。\n例如\n浮岛邮差\n暮色电台": "Paste a table with headers or enter one title per line.\nFor example\nCloud Courier\nDusk Radio",
+  "取消": "Cancel",
+  "导入并查重": "Import and compare",
+  "关闭": "Close",
+  "1　导入两个或更多平台": "1　Add two or more libraries",
+  "点击「导入文件」多选清单，或「粘贴清单」每行写一个游戏名。没有平台列时，每份填一个来源平台，再次导入会追加。首次打开的演示使用虚构清单，与你的清单分开。": "Choose Import files, or Paste a list with one title per line. Specify a store when the list has no store column. Each import adds to your library. Demo data stays separate.",
+  "也可直接粘贴下方示例。预览里若有表头被当作游戏，请勾选首行表头。标题内有逗号时可选「每行一个名称」，表格文件则用双引号包住该字段。": "Try pasting this sample. If headings appear as games, select First row has headers. For titles with commas use One title per line or enclose the field in double quotes in CSV.",
+  "游戏名称,平台,版本\n浮岛邮差,云杉游戏,\n浮岛邮差,暮帆馆,豪华版": "Title,Platform,Edition\nCloud Courier,Spruce,\nCloud Courier,Sunset Sail,Deluxe",
+  "2　看依据，逐对决定": "2　Check both sides of a match",
+  "只比较不同平台。统一全半角、大小写和空白，保留续集编号。常见版本、分隔符等差异会提示低置信。识别出的附加内容、合集、原声和试玩与本体分开。名称相同也可能是不同游戏，请核对内容后再确认。": "Only different stores are compared. Letter case, spacing and character widths are normalized. Sequel numbers stay. Editions and separators may need checking. Recognized expansions, bundles, soundtracks and demos stay separate. Check even exact title matches.",
+  "点击平台可看其清单。平台内同名且版本和类型相同的重复行合并计数。不同语言译名、别名或未识别的版本可能漏报。低置信标签只作提示。": "Select a store for its list. Rows with the same title, edition and type in one store count as one entry. Translations, aliases and unusual editions may be missed. Check details flags a potential discrepancy.",
+  "3　保存与恢复": "3　Save and recover",
+  "「撤销」可以回退核对、导入或最近一次清空。也能在已确认、已排除中恢复单对。没有候选时，请检查平台名、列选项、原始标题和筛选条件。": "Undo reverses a decision, import or the latest clear. Restore individual matches in Confirmed or Dismissed. If the queue is empty, check your store names, selected columns, original titles and filters.",
+  "「导出对照表」把所有候选及状态保存为 CSV，包含原名称、平台、版本、类型和行数，与筛选无关。请到浏览器下载记录中查看，分享前检查私人信息。": "Export CSV includes all matches and their decisions, original titles, stores, editions, types and counts regardless of filters. Look in browser downloads and review private data before sharing.",
+  "页面离线运行，不连接商店，不修改文件、账号或授权。刷新和关闭会丢失本页进度，CSV 仅供查看，不能还原会话。": "This offline tool has no access to stores or accounts. Refreshing or closing clears the session. The report cannot restore a session.",
+  "关于 LXGameTwins v0.2.0 · MIT 许可": "About LXGameTwins v0.2.0 · MIT license"
+};
+let lxEnglish=typeof document!=='undefined' && firstLanguage()==='en';
+function lx(english,chinese) { return lxEnglish?english:chinese }
+function lxInstall(onChange) {
+  const setters=[];
+  function bind(value,put) {
+    const key=value.trim();
+    if (!Object.hasOwn(lxPage,key)) return;
+    const target=value.replace(key,()=>lxPage[key]);
+    setters.push(()=>put(lx(target,value)));
+  }
+  for (const root of [document.documentElement,document.getElementById('guide').content]) {
+  const tree=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node=tree.nextNode())) {
+    const ref=node;
+    if (!ref.parentElement?.closest('svg,script,style,code,textarea,[contenteditable],.lx-languages'))
+      bind(ref.data,v=>ref.data=v);
+  }
+  }
+  for (const el of document.querySelectorAll('[title],[aria-label],[placeholder],[alt],[label],[aria-description],[data-tip],[data-title]')) {
+    for(const key of ['title','aria-label','placeholder','alt','label','aria-description','data-tip','data-title']) {
+      if (el.hasAttribute(key)) bind(el.getAttribute(key),v=>el.setAttribute(key,v));
+    }
+  }
+  function apply() {
+    updateSwitch(lxEnglish);
+    for(const set of setters) set();
+  }
+  apply();
+  for (const id of ['en','zh']) {
+    document.getElementById(id).addEventListener('click',()=>{
+      if (lxEnglish===(id==='en')) return;
+      lxEnglish=id==='en';
+      rememberLanguage(lx('en','zh-CN'));
+      apply();
+      onChange();
+    });
+  }
+}
+
+
+const maxBytes = 2 * 1024 * 1024;
 const maxRows = 10000;
 
 function decode(bytes, encoding = 'auto') {
@@ -448,7 +598,7 @@ function decode(bytes, encoding = 'auto') {
   try {
     return new TextDecoder(encoding, { fatal:true }).decode(bytes);
   } catch {
-    throw Error('无法按当前编码读取。请切换编码或另存为 UTF-8 后重试。');
+    throw Error(lx("Cannot read this text. Select another encoding or save it as UTF-8.","无法按当前编码读取。请切换编码或另存为 UTF-8 后重试。"));
   }
 }
 
@@ -470,7 +620,7 @@ function records(text, format) {
   const sep = format === 'tsv' ? '\t' : ',';
   let row = [], value = '', quoted = false, closed = false, line = 1, start = 1;
   function endField() {
-    if (row.length >= 128) throw Error('第 ' + start + ' 行超过 128 列，请只保留需要的列。');
+    if (row.length >= 128) throw Error(lx("Row ","第 ") + start + lx(" has more than 128 columns. Keep only the necessary columns."," 行超过 128 列，请只保留需要的列。"));
     row.push(value.trim());
     value = '';
     closed = false;
@@ -478,7 +628,7 @@ function records(text, format) {
   function endRow() {
     endField();
     if (row.length > 1 || row[0]) rows.push({ cells:row, line:start });
-    if (rows.length > maxRows + 1) throw Error('清单超过 10000 条，请分批处理。');
+    if (rows.length > maxRows + 1) throw Error(lx("More than 10,000 rows. Split your list.","清单超过 10000 条，请分批处理。"));
     row = [];
     start = ++line;
   }
@@ -502,28 +652,28 @@ function records(text, format) {
       quoted = true;
       value = '';
     } else if (closed || char === '"') {
-      throw Error('第 ' + line + ' 行引号位置有误。字段内的双引号请写两次，或改选「每行一个名称」。');
+      throw Error(lx("Row ","第 ") + line + lx(" has a misplaced quote. Double quotes within fields or choose one title per line."," 行引号位置有误。字段内的双引号请写两次，或改选「每行一个名称」。"));
     } else value += char;
   }
-  if (quoted) throw Error('第 ' + start + ' 行引号没有闭合，请补上末尾双引号。');
+  if (quoted) throw Error(lx("Row ","第 ") + start + lx(" has an unclosed quote. Add the closing double quote."," 行引号没有闭合，请补上末尾双引号。"));
   return rows;
 }
 
 const headings = {
   title: ['游戏名称','游戏名','游戏标题','名称','标题','游戏','title','game','name','gametitle','gamename'],
-  source: ['来源','来源平台','平台','游戏平台','平台名称','商店','商店名称','source','platform','store','library'],
+  source: ['来源',lx("Libraries","来源平台"),'平台','游戏平台','平台名称','商店','商店名称','source','platform','store','library'],
   edition: ['版本','游戏版本','edition','version'],
   kind: ['类型','内容类型','产品类型','type','kind','producttype']
 };
 
 function parseList(text, format = 'auto') {
-  if (text.length > maxBytes) throw Error('清单太大，请分成更小的文件。');
+  if (text.length > maxBytes) throw Error(lx("List too large. Split it into smaller files.","清单太大，请分成更小的文件。"));
   if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffd]/u.test(text))
-    throw Error('含有无法识别的字符。请检查编码或另存为 UTF-8 文本。');
+    throw Error(lx("Unreadable characters. Check the encoding or save as UTF-8.","含有无法识别的字符。请检查编码或另存为 UTF-8 文本。"));
   text = text.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
   if (format === 'auto') format = guessFormat(text);
   const rows = records(text, format);
-  if (!rows.length) throw Error('清单为空，请添加游戏名称。');
+  if (!rows.length) throw Error(lx("Empty list. Add game titles.","清单为空，请添加游戏名称。"));
   const first = rows[0].cells.map(cell => cell.normalize('NFKC').toLowerCase().replace(/[\s_-]/g,''));
   const mapping = {};
   for (const [key, names] of Object.entries(headings))
@@ -536,22 +686,23 @@ function parseList(text, format = 'auto') {
 
 function readRows({rows}, {header, title, source, edition, kind, platform = ''}) {
   const columns = [title, source, edition, kind].filter(i => i >= 0);
-  if (new Set(columns).size !== columns.length) throw Error('同一列被选了两次，请分别选择需要的列。');
+  if (new Set(columns).size !== columns.length) throw Error(lx("A column was selected twice. Choose a different column for each field.","同一列被选了两次，请分别选择需要的列。"));
   const entries = header ? rows.slice(1) : rows;
-  if (!entries.length) throw Error('没有数据行。若首行也是游戏，请取消勾选表头。');
-  if (entries.length > maxRows) throw Error('清单超过 10000 条，请分批处理。');
+  if (!entries.length) throw Error(lx("No data rows. If the first row is a game, clear First row has headers.","没有数据行。若首行也是游戏，请取消勾选表头。"));
+  if (entries.length > maxRows) throw Error(lx("More than 10,000 rows. Split your list.","清单超过 10000 条，请分批处理。"));
   return entries.map(({cells, line}) => {
-    const at = '第 ' + line + ' 行';
+    const at = lx("Row ","第 ") + line + lx(' ', ' 行');
     if (cells.length !== rows[0].cells.length)
-      throw Error(at + '列数与首行不同。请检查分隔符和引号，或改选「每行一个名称」。');
+      throw Error(at + lx("has a different column count. Check delimiters and quotes or choose one title per line.","列数与首行不同。请检查分隔符和引号，或改选「每行一个名称」。"));
     const origin = source < 0 ? platform.trim() : cells[source];
-    if (!cells[title]) throw Error(at + '缺少游戏名称，请补齐或修改名称列。');
-    if (!origin) throw Error(at + '缺少来源平台，请指定平台或补全平台列。');
+    if (!cells[title]) throw Error(at + lx("needs a title. Fill it in or select the right column.","缺少游戏名称，请补齐或修改名称列。"));
+    if (!origin) throw Error(at + lx("needs a store. Specify it manually or complete the store column.","缺少来源平台，请指定平台或补全平台列。"));
     const entry = { title:cells[title], platform:origin, edition:cells[edition] || '', kind:cells[kind] || '' };
-    if (Object.values(entry).some(v => v.length > 512)) throw Error(at + '字段超过 512 个字符，请缩短或检查分隔符。');
+    if (Object.values(entry).some(v => v.length > 512)) throw Error(at + lx("has a field over 512 characters. Shorten it or check delimiters.","字段超过 512 个字符，请缩短或检查分隔符。"));
     return entry;
   });
 }
+
 
 
 
@@ -581,21 +732,25 @@ function describe(item, index) {
   };
 }
 
-function link(a,b) {
+function explain(a,b) {
   const flags = [];
-  if (a.marked || b.marked || a.version !== b.version) flags.push('核对版本');
-  if (a.type) flags.push('请核实' + a.type + '类型');
-  if (a.category !== b.category) flags.push('核对类型');
-  if (a.full !== b.full && !(a.marked || b.marked)) flags.push('分隔符或空格不同');
-  const exact = a.title === b.title ? '名称完全相同' : '统一全半角、大小写和空白后同名';
+  if (a.marked || b.marked || a.version !== b.version) flags.push(lx("check editions","核对版本"));
+  if (a.type) flags.push(lx("check ","请核实") + lx(({'合集':'bundle','原声':'soundtrack','试玩':'demo','附加内容':'expansion'})[a.type],a.type+'类型'));
+  if (a.category !== b.category) flags.push(lx("check types","核对类型"));
+  if (a.full !== b.full && !(a.marked || b.marked)) flags.push(lx("different separators or spaces","分隔符或空格不同"));
+  const exact = a.title === b.title ? lx("Identical titles","名称完全相同") : lx("Same after normalizing case, spacing and width","统一全半角、大小写和空白后同名");
   return {
     id:a.index + '-' + b.index, a, b, low:flags.length > 0,
-    reason:flags.length ? (a.full === b.full ? '同名，' : '主标题相同，') + flags.join('、') : exact
+    reason:flags.length ? (a.full === b.full ? lx("Same title, ","同名，") : lx("Same base title, ","主标题相同，")) + flags.join(lx(', ','、')) : exact
   };
 }
 
+function link(a,b) {
+  const {id,low} = explain(a,b);
+  return {id, low, a, b, get reason() { return explain(a,b).reason; }};
+}
 function compare(rows) {
-  if (rows.length > maxRows) throw Error('总计超过 10000 条，请减少清单后再导入。');
+  if (rows.length > maxRows) throw Error(lx("More than 10,000 rows. Reduce your list.","总计超过 10000 条，请减少清单后再导入。"));
   const seen = new Map(), groups = new Map(), pairs = [];
   for (const [index,row] of rows.entries()) {
     const b = describe(row, index);
@@ -611,7 +766,7 @@ function compare(rows) {
     for (const [origin,others] of byPlatform) {
       if (origin === b.origin) continue;
       for (const a of others) {
-        if (pairs.length >= 20000) throw Error('候选超过 20000 对，请检查名称列或将平台分批比较。');
+        if (pairs.length >= 20000) throw Error(lx("More than 20,000 matches. Check the title column or compare fewer libraries at once.","候选超过 20000 对，请检查名称列或将平台分批比较。"));
         pairs.push(link(a,b));
       }
     }
@@ -630,6 +785,15 @@ function createBook(initial = []) {
     if (history.length > 30000) history.shift();
   }
   return {
+    // Re-render only the fixed demo titles. Never rewrite the user's records.
+    relabelDemo(localized) {
+      const updated = compare(localized);
+      if (JSON.stringify(updated.pairs.map(p=>p.id))!==JSON.stringify(result.pairs.map(p=>p.id))) {
+        throw Error('The two demos must have the same matches.');
+      }
+      rows = localized;
+      result = updated;
+    },
     get entries() { return result.entries; },
     get pairs() { return result.pairs; },
     get size() { return rows.length; },
@@ -644,7 +808,7 @@ function createBook(initial = []) {
     },
     decide(id,status) {
       if (!['yes','no','pending'].includes(status) || !result.pairs.some(p => p.id === id))
-        throw Error('请重新选择候选。');
+        throw Error(lx("Select a match again.","请重新选择候选。"));
       if (this.status(id) === status) return;
       remember({id, before:this.status(id)});
       decisions.set(id,status);
@@ -671,7 +835,7 @@ function createBook(initial = []) {
   };
 }
 
-const labels = { pending:'待核对', yes:'已确认', no:'已排除' };
+const labels = { get pending() { return lx("Pending","待核对"); }, get yes() { return lx("Confirmed","已确认"); }, get no() { return lx("Dismissed","已排除"); } };
 
 function escapeCell(text) {
   let clean = text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/gu,' ')
@@ -681,10 +845,10 @@ function escapeCell(text) {
 }
 
 function toCsv(book) {
-  const columns = ['处理状态','匹配提示','依据','平台 A','游戏名称 A','版本 A','类型 A','行数 A',
-    '平台 B','游戏名称 B','版本 B','类型 B','行数 B'];
+  const columns = [lx("Review status","处理状态"),lx("Match type","匹配提示"),lx("Reason","依据"),lx("Store A","平台 A"),lx("Title A","游戏名称 A"),lx("Edition A","版本 A"),lx("Type A","类型 A"),lx("Rows A","行数 A"),
+    lx("Store B","平台 B"),lx("Title B","游戏名称 B"),lx("Edition B","版本 B"),lx("Type B","类型 B"),lx("Rows B","行数 B")];
   const side = item => [item.platform,item.title,item.edition,item.kind,String(item.count)];
-  const lines = [columns,...book.pairs.map(p => [labels[book.status(p.id)],p.low ? '低置信' : '同名',
+  const lines = [columns,...book.pairs.map(p => [labels[book.status(p.id)],p.low ? lx("Check details","低置信") : lx("Same title","同名"),
     p.reason, ...side(p.a), ...side(p.b)])];
   return '\ufeff' + lines.map(row => row.map(escapeCell).join(',')).join('\r\n') + '\r\n';
 }
@@ -759,6 +923,7 @@ function stamp(n) {
 
 
 
+
 const $ = id => document.getElementById(id);
 function el(tag, cls = '', text = '') {
   const elem = document.createElement(tag);
@@ -782,17 +947,17 @@ function notify(message) {
   toastTimer = setTimeout(()=>{ $('toast').hidden = true; },3500);
 }
 
-function example() {
+function demoRows() {
   const sets = [
-    ['星港商店','浮岛邮差','松林远征','橙帆日记','暮色电台','霓灯山谷','云鲸小队 II','暮色电台 DLC','远月港合集'],
-    ['云杉游戏','浮岛邮差','松林远征 豪华版','橙帆日记','暮色电台','风筝线路','云鲸小队','远月港'],
-    ['月湾平台','霓灯山谷','云鲸小队 ＩＩ','风筝线路：前夜','松林远征 2','暮色电台 原声带','珊瑚航道']
+    [lx("Starport","星港商店"),lx("Cloud Courier","浮岛邮差"),lx("Pine Expedition","松林远征"),lx("Orange Sails","橙帆日记"),lx("Dusk Radio","暮色电台"),lx("Neon Vale","霓灯山谷"),lx("Sky Patrol II","云鲸小队 II"),lx("Dusk Radio DLC","暮色电台 DLC"),lx("Far Harbor Collection","远月港合集")],
+    [lx("Spruce","云杉游戏"),lx("Cloud Courier","浮岛邮差"),lx("Pine Expedition Deluxe","松林远征 豪华版"),lx("Orange Sails","橙帆日记"),lx("Dusk Radio","暮色电台"),lx("Kite Lines","风筝线路"),lx("Sky Patrol","云鲸小队"),lx("Far Harbor","远月港")],
+    [lx("Moon Bay","月湾平台"),lx("Neon Vale","霓灯山谷"),lx("Sky Patrol ＩＩ","云鲸小队 ＩＩ"),lx("Kite Lines: Eve","风筝线路：前夜"),lx("Pine Expedition 2","松林远征 2"),lx("Dusk Radio Soundtrack","暮色电台 原声带"),lx("Coral Channel","珊瑚航道")]
   ];
-return createBook(sets.flatMap(([platform,...names]) =>
-    names.map(title => ({title,platform,edition:'',kind:''}))));
+  return sets.flatMap(([platform,...names]) =>
+    names.map(title => ({title,platform,edition:'',kind:''})));
 }
 const personal = createBook();
-let book = example();
+let book = createBook(demoRows());
 let tab = 'pending', page = 0, sources, filtered = [];
 const pageSize = 24;
 const palette = ['sun','peak','moon','gem'];
@@ -803,11 +968,11 @@ function info(title,...nodes) {
   $('info').showModal();
   $('info-body').scrollTop = 0;
 }
-$('help').onclick = () => info('使用帮助',$('guide').content.cloneNode(true));
+$('help').onclick = () => info(lx("Help","使用帮助"),$('guide').content.cloneNode(true));
 function inspect(source) {
-  const tip = el('p','muted',source.list.length+' 条记录。重复导入的同名同版本记录合并计数。');
+  const tip = el('p','muted',source.list.length+lx(" entries. Rows for the same title, edition and type are combined."," 条记录。重复导入的同名同版本记录合并计数。"));
   const entries = el('div','inventory');
-  const more = button('显示更多',draw);
+  const more = button(lx("Show more","显示更多"),draw);
   let offset = 0;
   function draw() {
     for (const item of source.list.slice(offset,offset+60)) {
@@ -822,7 +987,7 @@ function inspect(source) {
   info(source.name,tip,entries,more);
 }
 function extra(entry) {
-  return [entry.edition,entry.kind,entry.count>1 ? entry.count+' 行' : ''].filter(Boolean).join(' · ');
+  return [entry.edition,entry.kind,entry.count>1 ? entry.count+lx(" rows"," 行") : ''].filter(Boolean).join(' · ');
 }
 function drawSources() {
   sources = new Map();
@@ -830,13 +995,13 @@ function drawSources() {
     if (!sources.has(item.origin)) sources.set(item.origin,{index:sources.size,name:item.platform,list:[]});
     sources.get(item.origin).list.push(item);
   }
-  $('total').textContent = book.entries.length + ' 条';
+  $('total').textContent = book.entries.length + lx(" entries"," 条");
   const box = $('platforms');
   box.replaceChildren();
-  if (!sources.size) box.append(el('p','muted','导入清单后，在这里查看各平台的游戏。'));
+  if (!sources.size) box.append(el('p','muted',lx("Import a list to see your games by store.","导入清单后，在这里查看各平台的游戏。")));
   const items = Array.from(sources.values());
   let offset = 0;
-  const more = button('更多平台',next,'bare');
+  const more = button(lx("More stores","更多平台"),next,'bare');
   function next() {
     for (const s of items.slice(offset,offset+12)) {
       const b = button('',()=>inspect(s),'source bare');
@@ -863,42 +1028,42 @@ function refresh(reset = false) {
   const demo = book !== personal;
   $('sample').hidden = !demo;
   $('switch').hidden = demo && !personal.size && !personal.canUndo;
-  $('switch').textContent = demo ? '返回我的清单' : '查看演示';
+  $('switch').textContent = demo ? lx("Back to my games","返回我的清单") : lx("Try demo","查看演示");
   $('hint').textContent = demo
-    ? '用虚构清单体验查重，导入自己的清单后自动退出演示。'
-    : '添加不同平台的游戏清单，逐对核对同名游戏。刷新或关闭前请导出。';
+    ? lx("Try a few matches below. Your first import replaces the demo.","用虚构清单体验查重，导入自己的清单后自动退出演示。")
+    : lx("Add lists from different stores. Review each pair and export before closing.","添加不同平台的游戏清单，逐对核对同名游戏。刷新或关闭前请导出。");
   $('save').disabled = !book.pairs.length;
-  $('pairs').textContent = book.pairs.length + ' 对';
+  $('pairs').textContent = book.pairs.length + lx(" pairs"," 对");
   drawSources();
   update();
 }
 $('switch').onclick = () => {
-  book = book === personal ? example() : personal;
+  book = book === personal ? createBook(demoRows()) : personal;
   refresh(true);
 };
 $('clear').onclick = () => {
   const actions = el('div','flex');
-  actions.append(button('取消',()=>$('info').close(),'push'),button('确认清空',()=>{
+  actions.append(button(lx("Cancel","取消"),()=>$('info').close(),'push'),button(lx("Clear now","确认清空"),()=>{
     book.clear();
     $('info').close();
     refresh(true);
-    notify('已清空当前清单，可点击撤销找回。');
+    notify(lx("Lists cleared. Choose Undo to restore them.","已清空当前清单，可点击撤销找回。"));
   },'danger'));
-  info('清空清单？',el('p','','本页的游戏和核对状态将清空，原文件不受影响。可撤销最近一次清空。'),actions);
+  info(lx("Clear your lists?","清空清单？"),el('p','',lx("This removes the current list and decisions. Files stay unchanged. You can undo the last clear.","本页的游戏和核对状态将清空，原文件不受影响。可撤销最近一次清空。")),actions);
 };
 $('undo').onclick = () => {
   book.undo();
   refresh(true);
-  notify('已撤销上一步，筛选已重置。');
+  notify(lx("Last change undone. Filters cleared.","已撤销上一步，筛选已重置。"));
 };
 $('save').onclick = () => {
   const a = el('a');
   const url = URL.createObjectURL(new Blob([toCsv(book)],{type:'text/csv;charset=utf-8'}));
   a.href = url;
-  a.download = 'LXGameTwins-'+(book===personal?'对照表':'虚构演示')+'.csv';
+  a.download = 'LXGameTwins-'+(book===personal?lx("Report","对照表"):lx("Demo","虚构演示"))+'.csv';
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
-  notify('已请求导出全部 '+book.pairs.length+' 对，请在浏览器下载记录中查看。');
+  notify(lx("Export requested for all ","已请求导出全部 ")+book.pairs.length+lx(" pairs. Check your downloads."," 对，请在浏览器下载记录中查看。"));
 };
 
 function update() {
@@ -924,7 +1089,7 @@ function update() {
   }
   const done = n-totals.pending;
   $('percent').textContent = (n ? Math.floor(100*done/n) : 0)+'%';
-  $('done').textContent = '已核对 '+done+' / '+n+' 对';
+  $('done').textContent = lx("Reviewed ","已核对 ")+done+' / '+n+lx(" pairs"," 对");
   $('bar').max = n || 1;
   $('bar').value = done;
   filter();
@@ -946,17 +1111,17 @@ function emptyList() {
   const empty = el('div','empty');
   let heading, detail;
   if (!book.pairs.length) {
-    heading = sources.size < 2 ? '请再导入另一个平台的清单' : '没有找到跨平台同名候选';
-    detail = !book.size ? '从上方导入或粘贴至少两个平台的清单。' :
-      '点击来源平台检查名称。若选错了列或平台，撤销导入后重试。';
-    if (!book.size) heading = '准备好第一份清单了吗？';
+    heading = sources.size < 2 ? lx("Add a list from a different store","请再导入另一个平台的清单") : lx("No matching titles across stores","没有找到跨平台同名候选");
+    detail = !book.size ? lx("Import or paste lists for at least two stores.","从上方导入或粘贴至少两个平台的清单。") :
+      lx("Select a store to check the titles. Undo the import to correct column or store choices.","点击来源平台检查名称。若选错了列或平台，撤销导入后重试。");
+    if (!book.size) heading = lx("Ready for your first list?","准备好第一份清单了吗？");
   } else if ($('search').value || $('confidence').value !== 'all') {
-    heading = '筛选条件下没有结果';
-    detail = '试试其他关键词，或返回全部待核对项。';
-    empty.append(button('重置筛选',()=>refresh(true)));
+    heading = lx("Nothing matches these filters","筛选条件下没有结果");
+    detail = lx("Try another keyword or return to all pending matches.","试试其他关键词，或返回全部待核对项。");
+    empty.append(button(lx("Reset filters","重置筛选"),()=>refresh(true)));
   } else {
-    heading = tab==='pending' ? '所有候选已核对' : '暂无'+labels[tab]+'的候选';
-    detail = tab==='pending' ? '请导出对照表，保留本次判断。' : '在待核对中选择「确认重复」或「排除」。';
+    heading = tab==='pending' ? lx("All pairs reviewed","所有候选已核对") : lx("No matches in ","暂无")+labels[tab]+lx("","的候选");
+    detail = tab==='pending' ? lx("Export the report to keep your decisions.","请导出对照表，保留本次判断。") : lx("Choose Confirm or Dismiss in the pending queue.","在待核对中选择「确认重复」或「排除」。");
   }
   empty.prepend(glyph('search'), el('h3','',heading),el('p','muted',detail));
   $('list').append(empty);
@@ -973,7 +1138,7 @@ function side(entry) {
 function pairRow(pair) {
   const article = el('article','pair');
   const match = el('div','match');
-  const tag = el('span',pair.low?'badge warn':'badge good', pair.low?'低置信':'同名');
+  const tag = el('span',pair.low?'badge warn':'badge good', pair.low?lx("Check details","低置信"):lx("Same title","同名"));
   tag.prepend(glyph(pair.low?'alert':'check'));
   match.append(tag,el('small','muted',pair.reason));
   const actions = el('div','actions');
@@ -986,12 +1151,12 @@ function pairRow(pair) {
       const next = $('list').children[Math.min(i,$('list').childElementCount-1)];
       (next?.querySelector('button') || $('undo')).focus();
     }
-    notify((status==='pending'?'已恢复待核对':labels[status])+'，如有误可撤销。');
+    notify((status==='pending'?lx("Returned to pending","已恢复待核对"):labels[status])+lx(". Choose Undo to reverse this.","，如有误可撤销。"));
   }
   if (tab === 'pending') {
-    actions.append(button('确认重复',e=>decide('yes',e),'accept','check'),
-      button('排除',e=>decide('no',e),'reject','x'));
-  } else actions.append(button('恢复待核对',e=>decide('pending',e),'','undo'));
+    actions.append(button(lx("Confirm","确认重复"),e=>decide('yes',e),'accept','check'),
+      button(lx("Dismiss","排除"),e=>decide('no',e),'reject','x'));
+  } else actions.append(button(lx("Return to pending","恢复待核对"),e=>decide('pending',e),'','undo'));
   const titles = el('div','titles');
   titles.append(side(pair.a),glyph('compare'),side(pair.b));
   article.append(stamp(pair.a.index),titles,match,actions);
@@ -1010,16 +1175,17 @@ function drawPairs() {
     $('results').focus();
     $('results').scrollIntoView();
   }
-  const prev = button('上一页',()=>turn(-1));
-  const next = button('下一页',()=>turn(1));
+  const prev = button(lx("Previous","上一页"),()=>turn(-1));
+  const next = button(lx("Next","下一页"),()=>turn(1));
   prev.disabled = !page;
   next.disabled = start+pageSize>=filtered.length;
   pages.append(prev,el('span','muted',(page+1)+' / '+Math.ceil(filtered.length/pageSize)),next);
 }
 
+
 let drafts = [], busy = false;
 const editor = $('importer');
-const fields = {title:'游戏名称列',source:'来源平台列',edition:'版本列',kind:'类型列'};
+const fields = () => ({title:lx("Title column","游戏名称列"),source:lx("Store column","来源平台列"),edition:lx("Edition column","版本列"),kind:lx("Type column","类型列")});
 function issue(message = '') {
   $('error').textContent = message;
   $('error').hidden = !message;
@@ -1039,7 +1205,7 @@ function draft(file = null,bytes = null,problem = '') {
   const item = {file,bytes,problem,panel,format:'auto',encoding:'auto',platform:'',mapping:null};
   if (file) {
     const head = el('div','flex');
-    const remove = button('移除',()=>{
+    const remove = button(lx("Remove","移除"),()=>{
       drafts = drafts.filter(d=>d!==item);
       panel.remove();
       issue();
@@ -1055,11 +1221,11 @@ function draft(file = null,bytes = null,problem = '') {
     preview(item);
   }
   if (!problem) {
-    options.append(makeChoice('清单格式',[
-      ['auto','自动识别'],['csv','CSV（逗号）'],['tsv','TSV（制表符）'],['lines','每行一个名称']
+    options.append(makeChoice(lx("List format","清单格式"),[
+      ['auto',lx("Detect automatically","自动识别")],['csv',lx("CSV (comma)","CSV（逗号）")],['tsv',lx("TSV (tab)","TSV（制表符）")],['lines',lx("One title per line","每行一个名称")]
     ],'auto',v=>updateFormat('format',v)));
-    if (file) options.append(makeChoice('文件编码',[
-      ['auto','自动（UTF-8 或带标记的 UTF-16）'],['gb18030','GB18030 / GBK']
+    if (file) options.append(makeChoice(lx("Text encoding","文件编码"),[
+      ['auto',lx("Automatic (UTF-8 or marked UTF-16)","自动（UTF-8 或带标记的 UTF-16）")],['gb18030','GB18030 / GBK']
     ],'auto',v=>updateFormat('encoding',v)));
   }
   panel.append(options,content);
@@ -1076,12 +1242,12 @@ function inspectInput(item) {
 }
 function platformInput(item, onEdit = () => {}) {
   const manual = el('input','manual');
-  manual.placeholder = '例如 星港商店';
+  manual.placeholder = lx("For example, Starport","例如 星港商店");
   manual.autocomplete = 'off';
   manual.spellcheck = false;
   manual.maxLength = 512;
   manual.value = item.platform;
-  const label = el('label','wide','来源平台（必填）');
+  const label = el('label','wide',lx("Store (required)","来源平台（必填）"));
   label.append(manual);
   manual.oninput = () => { item.platform = manual.value; issue(); onEdit(); };
   return label;
@@ -1092,7 +1258,7 @@ function preview(item) {
   const restoreOpen = area.querySelector('details')?.open;
   area.replaceChildren();
   if (!item.file && !$('paste').value.trim()) {
-    area.append(el('p','muted','如果清单已包含平台列，粘贴后可以直接使用该列。'),platformInput(item));
+    area.append(el('p','muted',lx("If your table includes a store column, you can select it after pasting.","如果清单已包含平台列，粘贴后可以直接使用该列。")),platformInput(item));
     return;
   }
   let table;
@@ -1113,12 +1279,12 @@ function preview(item) {
     preview(item);
     area.querySelector('[type=checkbox]').focus({preventScroll:true});
   };
-  header.append(check,'首行是表头');
+  header.append(check,lx("First row has headers","首行是表头"));
   area.append(header,controls);
-  const options = table.rows[0].cells.map((s,i)=>[i,(i+1)+' · '+(s.slice(0,44)||'空')]);
-  for (const [key,name] of Object.entries(fields)) {
+  const options = table.rows[0].cells.map((s,i)=>[i,(i+1)+' · '+(s.slice(0,44)||lx("Blank","空"))]);
+  for (const [key,name] of Object.entries(fields())) {
     if (key!=='title' && key!=='source') continue;
-    const choices = key==='title'?options:[[-1,'手动填写'],...options];
+    const choices = key==='title'?options:[[-1,lx("Enter manually","手动填写")],...options];
     controls.append(makeChoice(name,choices,m[key],v=>{
       m[key] = Number(v);
       preview(item);
@@ -1130,22 +1296,22 @@ function preview(item) {
   details.open = restoreOpen || false;
   const sub = el('div','options');
   for (const key of ['edition','kind']) {
-    sub.append(makeChoice(fields[key],[[-1,'忽略'],...options],m[key],v=>{
+    sub.append(makeChoice(fields()[key],[[-1,lx("Skip","忽略")],...options],m[key],v=>{
       m[key] = Number(v);
       issue();
       showRows();
     }));
   }
-  details.append(el('summary','','版本与类型列（可选）'),sub);
+  details.append(el('summary','',lx("Edition and type (optional)","版本与类型列（可选）")),sub);
   const summary = el('div','preview');
   area.append(details,summary);
   function showRows() {
     const first = Number(m.header);
     const sample = table.rows.slice(first,first+2);
     const count = table.rows.length-first;
-    summary.replaceChildren(el('strong','',count+' 条 · 预览前 '+sample.length+' 条'));
+    summary.replaceChildren(el('strong','',count+lx(" entries · previewing "," 条 · 预览前 ")+sample.length+lx(" entries"," 条")));
     for (const {cells} of sample) {
-      const text = [cells[m.title]||'缺少名称',m.source<0 ? item.platform || '待填平台' : cells[m.source]||'缺少平台',
+      const text = [cells[m.title]||lx("Missing title","缺少名称"),m.source<0 ? item.platform || lx("Enter store","待填平台") : cells[m.source]||lx("Missing store","缺少平台"),
         cells[m.edition],cells[m.kind]].filter(Boolean).join('　/　');
       summary.append(el('div','',text));
     }
@@ -1155,26 +1321,26 @@ function preview(item) {
 
 async function addFiles(list) {
   if (!list.length || busy) return;
-  if (drafts.length + list.length > 20) return issue('一次最多 20 份，请减少选择或分批导入。');
+  if (drafts.length + list.length > 20) return issue(lx("Import up to 20 files at once. Split your selection.","一次最多 20 份，请减少选择或分批导入。"));
   const files = [...list];
   busy = true;
   $('pick').disabled = $('submit').disabled = true;
-  $('pick').textContent = '读取中…';
+  $('pick').textContent = lx("Reading…","读取中…");
   try {
     for (const file of files) {
-      if (!/\.(csv|tsv|txt)$/i.test(file.name)) draft(file,null,'不支持此格式，请移除后换用 CSV、TSV 或 TXT。');
-      else if (file.size > maxBytes) draft(file,null,'文件太大，请移除后拆成不超过 2 MiB 的文件。');
+      if (!/\.(csv|tsv|txt)$/i.test(file.name)) draft(file,null,lx("Unsupported format. Remove this file and choose CSV, TSV or TXT.","不支持此格式，请移除后换用 CSV、TSV 或 TXT。"));
+      else if (file.size > maxBytes) draft(file,null,lx("File too large. Remove this file and split it into files of 2 MiB or less.","文件太大，请移除后拆成不超过 2 MiB 的文件。"));
       else {
         let bytes;
         try { bytes = new Uint8Array(await file.arrayBuffer()); }
-        catch { draft(file,null,'读取失败，请移除后重新选择文件。'); continue; }
+        catch { draft(file,null,lx("Could not read this file. Remove it and select it again.","读取失败，请移除后重新选择文件。")); continue; }
         draft(file,bytes);
       }
     }
   } finally {
     busy = false;
     $('pick').disabled = $('submit').disabled = false;
-    $('pick').replaceChildren(glyph('upload'),'继续选择文件');
+    $('pick').replaceChildren(glyph('upload'),lx("Add more files","继续选择文件"));
     $('files').value = '';
   }
 }
@@ -1183,12 +1349,12 @@ function openImport(files) {
   $('configs').replaceChildren();
   drafts = [];
   issue();
-  $('import-heading').textContent = files?'导入文件':'粘贴清单';
+  $('import-heading').textContent = files?lx("Import files","导入文件"):lx("Paste a list","粘贴清单");
   $('file-panel').hidden = !files;
   $('paste-panel').hidden = files;
-  $('pick').replaceChildren(glyph('upload'),'选择文件');
-  $('import-tip').textContent = '请核对预览与平台。累计最多 10000 条。' +
-    (personal.size ? '将追加到你的 '+personal.size+' 行清单。' : '演示数据不会混入你的清单。');
+  $('pick').replaceChildren(glyph('upload'),lx("Choose files","选择文件"));
+  $('import-tip').textContent = lx("Check the preview and stores. The total limit is 10,000 rows.","请核对预览与平台。累计最多 10000 条。") +
+    (personal.size ? lx("Adding to a list with ","将追加到你的 ")+personal.size+lx(" rows."," 行清单。") : lx("Demo entries stay separate.","演示数据不会混入你的清单。"));
   if (!files) draft();
   editor.showModal();
   (files ? $('pick') : $('paste')).focus();
@@ -1219,7 +1385,7 @@ $('paste').oninput = () => {
 };
 $('submit').onclick = () => {
   if (busy) return;
-  if (!drafts.length) return issue('请先选择要导入的文件。');
+  if (!drafts.length) return issue(lx("Choose files to import.","请先选择要导入的文件。"));
   const entries = [];
   let current;
   try {
@@ -1227,7 +1393,7 @@ $('submit').onclick = () => {
       const table = inspectInput(current);
       const batch = readRows(table,{...current.mapping,platform:current.platform});
       if (entries.length + batch.length + personal.size > maxRows)
-        throw Error('累计超过 10000 条。请减少文件，或先导出再清空旧清单。');
+        throw Error(lx("Over 10,000 rows. Import fewer files or export and clear your list first.","累计超过 10000 条。请减少文件，或先导出再清空旧清单。"));
       entries.push(...batch);
     }
     current = null;
@@ -1240,8 +1406,13 @@ $('submit').onclick = () => {
   book = personal;
   editor.close();
   refresh(true);
-  notify('已导入 '+entries.length+' 行，共找到 '+book.pairs.length+' 对候选。');
+  notify(lx("Imported ","已导入 ")+entries.length+lx(" rows. Found "," 行，共找到 ")+book.pairs.length+lx(" possible matches."," 对候选。"));
 };
+lxInstall(()=>{
+  $('toast').hidden=true;
+  if (book!==personal) book.relabelDemo(demoRows());
+  refresh();
+});
 refresh();</script>
 </body>
 </html>

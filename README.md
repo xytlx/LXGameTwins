@@ -1,61 +1,36 @@
-# LXGameTwins · 跨平台游戏库查重助手
+# LXGameTwins
 
-**0.1.0 · 中文单文件离线工具 · MIT**
+Compare exported game libraries and review possible duplicate purchases.
 
-从几份游戏清单中找出可能重复的标题，逐对核对并导出 CSV。只需本地浏览器，无需安装、登录或连接商店。
+[**Download LXGameTwins.html**](https://github.com/xytlx/LXGameTwins/releases/latest/download/LXGameTwins.html) · [All downloads](https://github.com/xytlx/LXGameTwins/releases/latest) · [Chinese guide](README.zh-CN.md)
 
-## 第一次使用
+![The LXGameTwins workspace using demonstration data](docs/preview.png)
 
-1. 取 **LXGameTwins.html**，双击打开。如果系统用文本编辑器打开，请右键选择「打开方式」中的新版 Microsoft Edge。首屏是三个虚构平台的演示，试点一次「确认重复」和「撤销」即可了解流程。
-2. 选「导入文件」多选 CSV、TSV、TXT，或选「粘贴清单」。检查预览和名称列。有平台列直接选用，没有时每份填一个平台。点「导入并查重」。只导入一个平台时再追加另一个。首次成功导入会退出演示。
-3. 核对两个原始标题、平台和依据。确认是同一游戏时点「确认重复」，不相关就「排除」，拿不准可以保留待核对。**刷新或关闭前点「导出对照表」**，到浏览器下载记录查看 CSV。
+## Getting started
 
-可以直接复制这段虚构示例，粘贴后应出现两对候选，第二对提示核对版本。带编号的续集不会与本体配对。
+Save **LXGameTwins.html** and open it in a recent desktop version of Edge or Chrome. The source ZIP is for developers. The interface starts in English. Switch to Simplified Chinese in the app. If local preference storage is unavailable, the switch works for the current session.
+
+1. Compare the two sides of a match in the sample. Choose **Confirm** or **Dismiss**. Use **Undo** if you change your mind.
+2. Choose **Import files** for CSV, TSV or TXT, or **Paste a list** for one title per line. Give each list a store name or select the corresponding column. Imports never include demo entries.
+3. Select a library to inspect its rows. Filter by **Check details** to review editions and punctuation, then **Export CSV** to keep all matches and decisions before closing.
+
+This tool compares names across different stores. It does not sign in, verify purchases, delete games or transfer licenses. Alternative titles can be missed. Reports cannot reopen a session. The limit is 20 files per import, 2 MiB per file, 10,000 rows and 20,000 matches.
+
+## Try a sample list
+
+Copy this table into **Paste a list**. Expect two pairs, including one with different editions. The sequel stays separate.
 
 ```csv
-游戏名称,来源平台,版本,类型
-浮岛邮差,星港商店,,本体
-浮岛邮差,云杉游戏,,本体
-"橙帆, 日记",星港商店,标准版,本体
-"橙帆, 日记",月湾平台,豪华版,本体
-浮岛邮差 2,月湾平台,,本体
+Title,Platform,Edition,Type
+Cloud Courier,Starport,,Game
+Cloud Courier,Spruce,,Game
+"Orange, Sails",Starport,Standard,Game
+"Orange, Sails",Moon Bay,Deluxe,Game
+Cloud Courier 2,Moon Bay,,Game
 ```
 
-## 输入和恢复
+## Verification and support
 
-- 剪贴板内容由你手动粘贴。每行一个游戏名时，如果名称含逗号或双引号，请选「每行一个名称」。表格允许双引号内的分隔符和换行，字段内的双引号写成两个双引号。
-- 自动识别常见中英文表头，如游戏名、标题、平台、来源、版本、类型、Name、Title、Store。首行误判时调整「首行是表头」。名称列、来源列可手动更改，另可展开「版本与类型列」。仅将区分本体、DLC 等内容的列选作类型。
-- 推荐 UTF-8，支持带字节序标记的 UTF-16。旧中文文件乱码可切换到 GB18030 / GBK。请先将工作簿另存为 CSV 或 TSV。
-- 每次最多 20 份文件，每份至多 2 MiB，粘贴至多 2,097,152 个 UTF-16 代码单元。每行最多 128 列，所选单元格各至多 512 个 UTF-16 代码单元。当前清单最多 10,000 行、20,000 对候选。超限请分批核对，每批都保留需要比较的平台。
-- 任一文件报错，整批都不加入。按提示检查原文件及行号，移除有问题的文件再选修正版。修改粘贴文本会重新识别列，请再看一遍预览。
-- 点平台名称可以检查已导入内容。「撤销」按操作逆序回退，包括本次导入、判断和最近一次清空，最多保留 30,000 步。也能从「已确认」或「已排除」单独恢复某一对。切换演示不会清除你的清单，重新进入演示会重置演示状态。
+The latest release provides the downloadable files and SHA256SUMS.txt. Keep the old version and export important data before upgrading. Check the new copy before retiring the previous one. For bug reports, include a small synthetic example and the app version. Never post private files or credentials.
 
-## 怎么理解结果
-
-- 仅比较不同平台。平台、标题按 Unicode NFKC 规范化，统一大小写和连续空白。相同平台、规范标题、版本和类型的记录合并显示，保留第一份拼写及行数。本体类型的常用写法会归一。
-- 每两个平台的候选独立核对。名称相同也可能是不同游戏。相同主标题的常见版本后缀、版本列差异、部分分隔符差异及部分类型差异会标为低置信。已识别的附加内容、合集、原声、试玩与本体分开，同类的同名候选仍要人工核对。
-- 保留数字和续集标记。没有跨语言译名库，不换算阿拉伯数字与罗马数字。拼写、不同副标题、平台别名及未覆盖的版本写法可能造成漏报或误报。低置信由规则触发，没有概率含义。
-- 导出包括全部候选的两个平台、名称、版本、类型、行数、处理状态与匹配依据。筛选和分页不改变导出范围。无配对的记录不导出。CSV 是便于阅读的结果，不能恢复会话。
-
-## 隐私与边界
-
-只读用户选取的文件及手动输入。应用不联网、不使用浏览器持久存储、不改原件，不扫描游戏目录，不操作平台、账号或游戏管理器，无法判定或转移购买权益。请只使用有权处理的清单。刷新或关闭会丢失本页进度，已下载的文件需自行保管。
-
-导出使用带 BOM 的 UTF-8 CSV。所有字段加双引号，双引号转义，换行等控制符作清理，疑似公式前加英文单引号。不同表格软件可能自动转换日期、数字和公式。打开不熟悉的来源时建议将列按文本导入。导出仍含名称及平台信息，分享前请自行检查。
-
-## 文件与开发
-
-| 文件 | 用途 |
-| --- | --- |
-| LXGameTwins.html | 可单独保存和打开的成品，含完整许可 |
-| LXGameTwins-Source.zip | 供开发者查看和构建的源码归档 |
-| SHA256SUMS.txt | 前两个附件的 SHA-256 清单 |
-
-源码中的 `src/` 保存界面、图形和逻辑，`icon.svg` 是独立项目图标。使用 Node.js 20 或更高版本，无需安装构建依赖。
-
-```sh
-node scripts/build.mjs
-node --test
-```
-
-构建会覆盖仓库内的同名 HTML。浏览器走查需要另备测试环境，见 [测试记录](docs/TESTING.md)。更新时先导出结果，保留旧 HTML，即可随时改用旧文件。详见 [变更记录](CHANGELOG.md)、[来源与权利说明](RIGHTS.md) 和 [MIT 许可](LICENSE)。
+[Build and test](docs/verification.md) · [Release notes](CHANGELOG.md) · [Rights and credits](RIGHTS.md) · [MIT license](LICENSE)

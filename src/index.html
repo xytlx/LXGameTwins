@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-{{hash}}'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
@@ -8,18 +8,18 @@
 <link rel="icon" href="data:image/svg+xml,{{favicon}}">
 <style>{{style}}</style>
 </head>
-<body>
+<body data-workspace="LXGameTwins">
 <a href="#results" class="skip">跳到查重结果</a>
 <header class="mast">
   <div class="wrap flex">
     <div class="brand">{{icon}}<strong>LXGameTwins</strong></div>
-    <span class="secure" data-icon="shield">离线运行</span>
+    <div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div><span class="secure" data-icon="shield">离线运行</span>
     <button id="switch" class="bare" hidden>查看演示</button>
     <button class="bare" id="help" data-icon="help">使用帮助</button>
   </div>
 </header>
 <main class="wrap">
-  <noscript>请用启用 JavaScript 的新版浏览器打开本文件。</noscript>
+  <noscript>Enable JavaScript to use this page. 请用启用 JavaScript 的新版浏览器打开本文件。</noscript>
   <section class="intro">
     <div class="flex">
       <h1>跨平台游戏库查重</h1>

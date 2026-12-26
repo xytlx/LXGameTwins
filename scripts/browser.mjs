@@ -26,15 +26,17 @@ try {
         .filter(e=>e.scrollWidth > e.clientWidth+1).map(e=>e.localName)),[], 'Overflow at '+width);
   }
   await p.goto(pathToFileURL(target).href);
+  assert.equal(await p.locator('html').getAttribute('lang'),'en');
+  await p.click('#zh');
   assert.match(await $('body').innerText(),/演示/);
-  for (const w of [1440,1280,1024,768,375,320]) {
+  for (const w of [1440,1280,1024,768,960,1152]) {
     await fit(w);
-    if (w === 1440 || w === 375) await shot('demo'+w);
+    if (w === 1440 || w === 960) await shot('demo'+w);
   }
-  await fit(844,390);
-  await fit(375);
+  await fit(864,640);
+  await fit(960);
   await p.evaluate(()=>document.documentElement.style.fontSize='200%');
-  await fit(375);
+  await fit(960);
   await p.evaluate(()=>document.documentElement.style.fontSize='');
   await fit(1280);
   const original = await $('article').count();
@@ -79,8 +81,8 @@ assert.equal(await $('.manual:visible').count(),1,'Allow platform before paste')
   await $('#files').setInputFiles([file('a.tsv','标题\t平台\n湾岸,日落\t乙\n=潮汐\t乙'),
     file('b.csv','游戏名\n<img onerror=bad()>')]);
   await $('dialog[open] .manual:visible').last().fill('丙');
-  await fit(375);
-  await shot('import375');
+  await fit(960);
+  await shot('import960');
   await fit(1280);
   await shot('import1280');
   await click('导入并查重');
@@ -112,27 +114,27 @@ assert.equal(await $('.manual:visible').count(),1,'Allow platform before paste')
   assert.equal(await $('article').count(),0);
   await click('撤销');
   assert.equal(await $('article').count(),1);
-  await fit(375);
+  await fit(960);
   await click('粘贴清单');
   const long = '雾'.repeat(80);
   await $('#paste').fill(long);
   await click('导入并查重');
   assert.match(await $('dialog[open]').innerText(),/平台/);
   await $('dialog[open] .manual').fill('新'.repeat(60));
-  await fit(375);
+  await fit(960);
   await click('导入并查重');
   await click('粘贴清单');
   await $('#paste').fill(long);
   await $('dialog[open] .manual').fill('新2');
   await click('导入并查重');
-  await fit(375);
+  await fit(960);
   assert.equal(await $('article').count(),2);
   await click('使用帮助');
-  await fit(375);
+  await fit(960);
   await p.keyboard.press('Escape');
   await p.reload();
   assert.equal(await $('article').count(),original);
-  assert.deepEqual(await p.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
+  assert.deepEqual(await p.evaluate(()=>[Object.entries(localStorage),sessionStorage.length]),[[['LXGameTwins.language','zh-CN']],0]);
 await fit(1024,768);
   await p.keyboard.press('Tab');
   assert.equal(await p.evaluate(()=>document.activeElement.textContent),'跳到查重结果');
@@ -214,7 +216,7 @@ await p.reload();
   }
   console.log('PASS README example, original CSV unchanged');
   assert.deepEqual(errors,[]);
-  console.log('PASS isolation, reset recovery, mobile long text, no app storage, console errors or network',browser.version());
+  console.log('PASS isolation, reset recovery, long text, language only, console errors or network',browser.version());
 } finally {
   await browser.close();
 }

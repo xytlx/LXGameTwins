@@ -1,3 +1,4 @@
+import {lx} from './locale.mjs';
 import { maxRows } from './import.mjs';
 
 export const normalize = text => text.normalize('NFKC').trim().toLowerCase().replace(/\s+/gu,' ');
@@ -26,21 +27,25 @@ function describe(item, index) {
   };
 }
 
-function link(a,b) {
+function explain(a,b) {
   const flags = [];
-  if (a.marked || b.marked || a.version !== b.version) flags.push('核对版本');
-  if (a.type) flags.push('请核实' + a.type + '类型');
-  if (a.category !== b.category) flags.push('核对类型');
-  if (a.full !== b.full && !(a.marked || b.marked)) flags.push('分隔符或空格不同');
-  const exact = a.title === b.title ? '名称完全相同' : '统一全半角、大小写和空白后同名';
+  if (a.marked || b.marked || a.version !== b.version) flags.push(lx("check editions","核对版本"));
+  if (a.type) flags.push(lx("check ","请核实") + lx(({'合集':'bundle','原声':'soundtrack','试玩':'demo','附加内容':'expansion'})[a.type],a.type+'类型'));
+  if (a.category !== b.category) flags.push(lx("check types","核对类型"));
+  if (a.full !== b.full && !(a.marked || b.marked)) flags.push(lx("different separators or spaces","分隔符或空格不同"));
+  const exact = a.title === b.title ? lx("Identical titles","名称完全相同") : lx("Same after normalizing case, spacing and width","统一全半角、大小写和空白后同名");
   return {
     id:a.index + '-' + b.index, a, b, low:flags.length > 0,
-    reason:flags.length ? (a.full === b.full ? '同名，' : '主标题相同，') + flags.join('、') : exact
+    reason:flags.length ? (a.full === b.full ? lx("Same title, ","同名，") : lx("Same base title, ","主标题相同，")) + flags.join(lx(', ','、')) : exact
   };
 }
 
+function link(a,b) {
+  const {id,low} = explain(a,b);
+  return {id, low, a, b, get reason() { return explain(a,b).reason; }};
+}
 export function compare(rows) {
-  if (rows.length > maxRows) throw Error('总计超过 10000 条，请减少清单后再导入。');
+  if (rows.length > maxRows) throw Error(lx("More than 10,000 rows. Reduce your list.","总计超过 10000 条，请减少清单后再导入。"));
   const seen = new Map(), groups = new Map(), pairs = [];
   for (const [index,row] of rows.entries()) {
     const b = describe(row, index);
@@ -56,7 +61,7 @@ export function compare(rows) {
     for (const [origin,others] of byPlatform) {
       if (origin === b.origin) continue;
       for (const a of others) {
-        if (pairs.length >= 20000) throw Error('候选超过 20000 对，请检查名称列或将平台分批比较。');
+        if (pairs.length >= 20000) throw Error(lx("More than 20,000 matches. Check the title column or compare fewer libraries at once.","候选超过 20000 对，请检查名称列或将平台分批比较。"));
         pairs.push(link(a,b));
       }
     }
@@ -75,6 +80,15 @@ export function createBook(initial = []) {
     if (history.length > 30000) history.shift();
   }
   return {
+    // Re-render only the fixed demo titles. Never rewrite the user's records.
+    relabelDemo(localized) {
+      const updated = compare(localized);
+      if (JSON.stringify(updated.pairs.map(p=>p.id))!==JSON.stringify(result.pairs.map(p=>p.id))) {
+        throw Error('The two demos must have the same matches.');
+      }
+      rows = localized;
+      result = updated;
+    },
     get entries() { return result.entries; },
     get pairs() { return result.pairs; },
     get size() { return rows.length; },
@@ -89,7 +103,7 @@ export function createBook(initial = []) {
     },
     decide(id,status) {
       if (!['yes','no','pending'].includes(status) || !result.pairs.some(p => p.id === id))
-        throw Error('请重新选择候选。');
+        throw Error(lx("Select a match again.","请重新选择候选。"));
       if (this.status(id) === status) return;
       remember({id, before:this.status(id)});
       decisions.set(id,status);
@@ -116,7 +130,7 @@ export function createBook(initial = []) {
   };
 }
 
-export const labels = { pending:'待核对', yes:'已确认', no:'已排除' };
+export const labels = { get pending() { return lx("Pending","待核对"); }, get yes() { return lx("Confirmed","已确认"); }, get no() { return lx("Dismissed","已排除"); } };
 
 function escapeCell(text) {
   let clean = text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/gu,' ')
@@ -126,10 +140,10 @@ function escapeCell(text) {
 }
 
 export function toCsv(book) {
-  const columns = ['处理状态','匹配提示','依据','平台 A','游戏名称 A','版本 A','类型 A','行数 A',
-    '平台 B','游戏名称 B','版本 B','类型 B','行数 B'];
+  const columns = [lx("Review status","处理状态"),lx("Match type","匹配提示"),lx("Reason","依据"),lx("Store A","平台 A"),lx("Title A","游戏名称 A"),lx("Edition A","版本 A"),lx("Type A","类型 A"),lx("Rows A","行数 A"),
+    lx("Store B","平台 B"),lx("Title B","游戏名称 B"),lx("Edition B","版本 B"),lx("Type B","类型 B"),lx("Rows B","行数 B")];
   const side = item => [item.platform,item.title,item.edition,item.kind,String(item.count)];
-  const lines = [columns,...book.pairs.map(p => [labels[book.status(p.id)],p.low ? '低置信' : '同名',
+  const lines = [columns,...book.pairs.map(p => [labels[book.status(p.id)],p.low ? lx("Check details","低置信") : lx("Same title","同名"),
     p.reason, ...side(p.a), ...side(p.b)])];
   return '\ufeff' + lines.map(row => row.map(escapeCell).join(',')).join('\r\n') + '\r\n';
 }

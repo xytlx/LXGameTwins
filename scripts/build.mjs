@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 const path = name => new URL('../' + name, import.meta.url);
 const read = name => readFileSync(path(name),'utf8').replace(/\r\n/g,'\n').trim();
 const icon = read('icon.svg');
-const modules = ['import','library','art','app','dialog'].map(name =>
+const modules = ['locale','import','library','art','app','dialog'].map(name =>
   read('src/' + name + '.mjs').replace(/^import .+;$/gm,'').replace(/^export /gm,''));
 const parts = {
   version:JSON.parse(read('package.json')).version, license:read('LICENSE'),
