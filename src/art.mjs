@@ -34,19 +34,19 @@ export function glyph(name) {
 
 // Small decorative landscape stamps, drawn using a fixed palette and shapes only.
 const stamps = [
-  ['#5d54be','#ffac88','#fff0b3','#7852b7','#34296b',
+  ['#5d54be','#a5c0f7','#d0f7fb','#7852b7','#34296b',
     'M0 32h6v-4h6v-5h4v-4h5v5h4v5h6v4h5v-5h6v-4h6v24H0Z',
     'M0 30h6v5h5v3h6v4h12v-4h6v-4h6v-3h7v17H0Z'],
   ['#096b85','#80f1c5','#ddffe0','#209390','#0b425b',
     'M0 33 16 12 24 26 34 17 48 32V48H0Z',
     'M0 38 5 37 2 37 7 24 12 37 9 37 14 40 24 40 36 34 33 34 40 17 45 34 43 34 48 36V48H0Z'],
-  ['#cc485b','#ffce86','#fff9c9','#cc5353','#672953',
+  ['#935bd1','#c5d6fa','#e7fbfd','#9561d0','#512f77',
     'M0 31 12 27 21 32 26 30 34 31 48 24V48H0Z',
     'M0 35 48 38V48H0Z M15 37V9h2v28z M14 12 3 31h11z M18 14 28 32H18Z M5 34H30L25 40H11Z'],
-  ['#303593','#8ebdff','#ffeed5','#5e66c5','#222854',
+  ['#303593','#8ebdff','#eaf1fd','#5e66c5','#222854',
     'M0 39V26h7v-8h8v8h6v-4h4v12h8v-6h9v-4h6v24H0Z',
     'M0 48V33h8v5h8v-6h8v9h3v-8h4v-8h2v-9h2v9h3v9h6v-4h4v18Z'],
-  ['#673392','#ef88cd','#ffe1c7','#91468e','#432257',
+  ['#673392','#c299f1','#dce6fc','#7750a5','#432257',
     'M0 39 14 25 22 31 36 21 48 33V48H0Z',
     'M0 42 14 37 32 39 48 28V48H0Z M10 38V13h8V8h5v5h7v4H14v6h13v5H14v10Z']
 ];

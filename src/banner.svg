@@ -2,7 +2,7 @@
   <defs>
     <linearGradient id="lavender" x1="0" x2=".85" y2="1"><stop stop-color="#fefeff"/><stop offset="1" stop-color="#bdc3ff"/></linearGradient>
     <linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#cffdee"/><stop offset="1" stop-color="#67d7c7"/></linearGradient>
-    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6958e8"/><stop offset=".52" stop-color="#b38afa"/><stop offset="1" stop-color="#ffad97"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6958e8"/><stop offset=".52" stop-color="#b38afa"/><stop offset="1" stop-color="#d3b4f8"/></linearGradient>
     <linearGradient id="glass" x2=".8" y2=".85"><stop stop-color="#fff"/><stop offset="1" stop-color="#98f4ea"/></linearGradient>
     <radialGradient id="shade"><stop stop-color="#9690f8" stop-opacity=".54"/><stop offset="1" stop-color="#9690f8" stop-opacity="0"/></radialGradient>
     <pattern id="points" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#908de9" opacity=".38"/></pattern>
@@ -28,13 +28,13 @@
     <use href="#cart" fill="url(#lavender)"/>
     <path d="M14 13H90L103 26V83H14Z" fill="url(#sky)"/>
     <g stroke="none">
-      <circle cx="71" cy="48" r="18" fill="#ffe9a5"/>
+      <circle cx="71" cy="48" r="18" fill="#bdf4f9"/>
       <path d="M16 62H26V51H34V42H42V51H50V60H59V67H72V61H81V52H90V58H101V81H16Z" fill="#7550bf"/>
       <path d="M16 59H26V68H34V74H54V69H70V63H81V71H91V66H101V81H16Z" fill="#393579"/>
       <path d="M29 23h5v5h-5zm17 7h3v3h-3zm39-9h4v4h-4z" fill="#fff"/>
     </g>
     <path d="M19 105h24m-12 -12v24" stroke-width="8"/>
-    <circle cx="78" cy="111" r="6" fill="#ffab78"/><circle cx="95" cy="99" r="6" fill="#9884ff"/>
+    <circle cx="78" cy="111" r="6" fill="#a4bff7"/><circle cx="95" cy="99" r="6" fill="#9884ff"/>
   </g>
   <g transform="translate(309 109)" stroke="#34316d" stroke-width="4">
     <path d="M20 30L34 19L72 53Q79 62 71 70Q63 78 54 71Z" fill="#5746c9"/>
@@ -44,6 +44,6 @@
     <path d="M-17 -4L-4 9L18 -15" stroke="#217c73" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <use href="#star" x="91" y="30" fill="#695be0"/><use href="#star" x="387" y="84" fill="#fff" stroke="#7662cd" stroke-width="2"/>
-  <use href="#star" x="88" y="132" fill="#ffd66b" stroke="#6451bc" stroke-width="2"/>
+  <use href="#star" x="88" y="132" fill="#85ebf4" stroke="#6451bc" stroke-width="2"/>
   <path d="M349 26v15m-7.5-7.5h15M416 113v13m-6.5-6.5h13" stroke="#7769e2" stroke-linecap="round" stroke-width="4"/>
 </svg>

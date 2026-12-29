@@ -1,7 +1,7 @@
 * { box-sizing:border-box }
 :root {
   --ink:#202443; --muted:#626982; --line:#e4e6f1; --accent:#5342d5; --accent-dark:#4131b7;
-  --soft:#eeecff; --wash:#f6f7fc; --good:#13745f; --warn:#99500b; --error:#a2213e;
+  --soft:#eeecff; --wash:#f6f7fc; --good:#13745f; --warn:#1559e0; --error:#7128c5;
   color-scheme:light; background:var(--wash); color:var(--ink);
   font:100%/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
 }
@@ -54,7 +54,7 @@ aside .card { padding:20px }
 .source>.glyph { width:14px; color:#777f99 }
 .tint0 { --tone:#6452e3; --tint:#eeebff }
 .tint1 { --tone:#0d9278; --tint:#daf6ef }
-.tint2 { --tone:#cf6630; --tint:#fff0df }
+.tint2 { --tone:#5882d8; --tint:#edf2fd }
 .tint3 { --tone:#3464ad; --tint:#e3efff }
 .emblem { background:var(--tint); color:var(--tone); width:34px; height:34px; border-radius:11px; flex:none; display:grid; place-items:center }
 .emblem .glyph { width:22px; height:22px; stroke-width:2.1 }
@@ -98,7 +98,7 @@ input::placeholder,textarea::placeholder { color:#737b91; opacity:1 }
 .origin { display:flex; align-items:center; gap:6px; color:#616883; font-size:.815rem }
 .origin:before { width:7px; height:7px }
 .good { color:var(--good); background:#e2f7f0 }
-.warn { color:var(--warn); background:#fff0dd }
+.warn { color:var(--warn); background:#edf2fd }
 .match .glyph { width:14px; height:14px; stroke-width:2.2 }
 .match small { font-size:.79rem }
 .actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end }
@@ -141,7 +141,7 @@ textarea { resize:vertical; min-height:90px }
 summary { font-size:.88rem; line-height:1.6; padding:12px 0; color:var(--accent-dark); font-weight:600 }
 .preview { margin-top:5px; padding:10px 12px; color:#454f70; background:var(--wash); border-radius:8px; line-height:1.8; font-size:.84rem }
 .problem,#error { color:var(--error); font-size:.9rem }
-#error { background:#fff2f2; border-radius:8px; padding:9px; margin-bottom:9px; max-height:18dvh; overflow:auto }
+#error { background:#f2f5fa; border-radius:8px; padding:9px; margin-bottom:9px; max-height:18dvh; overflow:auto }
 @media(max-width:1180px) {
   .workspace { grid-template-columns:220px minmax(0,1fr); gap:16px }
   .pair { gap:12px; padding:18px 16px; grid-template-columns:44px 1fr minmax(105px,19%) auto }

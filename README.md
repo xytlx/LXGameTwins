@@ -1,5 +1,8 @@
 # LXGameTwins
 
+**0.2.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Compare exported game libraries and review possible duplicate purchases.
 
 [**Download LXGameTwins.html**](https://github.com/xytlx/LXGameTwins/releases/latest/download/LXGameTwins.html) · [All downloads](https://github.com/xytlx/LXGameTwins/releases/latest) · [Chinese guide](README.zh-CN.md)

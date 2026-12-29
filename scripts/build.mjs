@@ -1,3 +1,4 @@
+import addFinder from '../workspace.cjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -12,8 +13,9 @@ const parts = {
   banner:read('src/banner.svg'), script:modules.join('\n\n')
 };
 parts.hash = createHash('sha256').update(parts.script).digest('base64');
-const result = read('src/index.html').replace(/\{\{(\w+)\}\}/g, (_,key) => {
+let result= read('src/index.html').replace(/\{\{(\w+)\}\}/g, (_,key) => {
   if (!parts[key]) throw Error('Missing build input: ' + key);
   return parts[key];
 });
+result = addFinder(result);
 writeFileSync(path('LXGameTwins.html'),result+'\n','utf8');

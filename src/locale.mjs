@@ -58,7 +58,7 @@ const lxPage={
   "「撤销」可以回退核对、导入或最近一次清空。也能在已确认、已排除中恢复单对。没有候选时，请检查平台名、列选项、原始标题和筛选条件。": "Undo reverses a decision, import or the latest clear. Restore individual matches in Confirmed or Dismissed. If the queue is empty, check your store names, selected columns, original titles and filters.",
   "「导出对照表」把所有候选及状态保存为 CSV，包含原名称、平台、版本、类型和行数，与筛选无关。请到浏览器下载记录中查看，分享前检查私人信息。": "Export CSV includes all matches and their decisions, original titles, stores, editions, types and counts regardless of filters. Look in browser downloads and review private data before sharing.",
   "页面离线运行，不连接商店，不修改文件、账号或授权。刷新和关闭会丢失本页进度，CSV 仅供查看，不能还原会话。": "This offline tool has no access to stores or accounts. Refreshing or closing clears the session. The report cannot restore a session.",
-  "关于 LXGameTwins v0.2.0 · MIT 许可": "About LXGameTwins v0.2.0 · MIT license"
+  "关于 LXGameTwins v0.2.1 · MIT 许可": "About LXGameTwins v0.2.1 · MIT license"
 };
 let lxEnglish=typeof document!=='undefined' && firstLanguage()==='en';
 export function lx(english,chinese) { return lxEnglish?english:chinese }
